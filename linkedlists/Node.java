@@ -1,11 +1,13 @@
 package linkedlists;
 
+import linkedlists.models.Music;
+
 public class Node {
-    int data;
+    Music data;
     Node next;
     Node prev;
 
-    public Node(int data) {
+    public Node(Music data) {
         this.data = data;
         this.next = null;
         this.prev = null;

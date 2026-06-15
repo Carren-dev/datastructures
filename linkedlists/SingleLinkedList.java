@@ -1,5 +1,8 @@
 package linkedlists;
 
+import java.util.Arrays;
+
+import linkedlists.models.Music;
 
 /**
  * A single linked list is a data structure made up of nodes, where each node
@@ -30,90 +33,92 @@ package linkedlists;
 
 public class SingleLinkedList {
 
-    Node firstNode;
-    Node lastNode;
+    SingleNode head;
+    SingleNode tail;
+    int size;
 
     public SingleLinkedList() {
-        this.firstNode = null;
-        this.lastNode = null;
+        this.head = null;
+        this.tail = null;
+        this.size = 0;
     }
 
+    public void insertLast(Music data) {
 
-    public void insertLast(int data) {
-        // create a new instance of a node with the given data
-        Node node = new Node(data);
+        /**
+         * To insert last that means we first of all set the initial starting point i.e
+         * the head and then we keep adding to the tail untill we get to the last
+         * element which will be
+         * the tail of the linked list.
+         */
 
-        //check if the list is empty, if it is then set the first and last node to the new node
-        if (firstNode == null) {
-            firstNode = node;
-            lastNode = node;
+        SingleNode newNode = new SingleNode(data);
+
+        if (head == null && tail == null) {
+            head = tail = newNode;
         } else {
-            // if the list is not empty, set the next node of the last node to the new node and then set the last node to the new node
-            lastNode.next = node;
-            // update the last node to be the new node
-            lastNode = node;
-        }
 
-    }
+            /**
+             * because we are addint to the last item in the group that is why we always
+             * reference the tail
+             * while adding to the last element of the group
+             */
 
-
-    public void insertFirst(int data) {
-
-        Node node = new Node(data);
-
-        if (firstNode == null) {
-            firstNode = node;
-            lastNode = node;
-        } else {
-            node.next = firstNode;
-            firstNode = node;
-        }
-    }
-    
-
-    public void removeFirst() {
-
-        if (firstNode == null) {
-            return;
-        }
-
-        if (firstNode == lastNode) {
-            firstNode = null;
-            lastNode = null;
-        } else {
-            firstNode = firstNode.next;
+            tail.next = newNode;
+            tail = newNode;
         }
 
     }
-    
 
-    public void removeLast() {
+    public void insertFirst(Music data) {
 
-        if (firstNode == null) {
-            return;
-        }
+        /**
+         * To insert first that means we first of all set the initial starting point i.e
+         * the head and keep swaping the new value to be the head of the linked list
+         * and grow he the list from the head of the lists
+         */
 
-        if (firstNode == lastNode) {
-            firstNode = null;
-            lastNode = null;
+        SingleNode newNode = new SingleNode(data);
+
+        if (head == null && tail == null) {
+            head = tail = newNode;
         } else {
-            Node currentNode = firstNode;
-            while (currentNode.next != lastNode) {
-                currentNode = currentNode.next;
-            }
-            currentNode.next = null;
-            lastNode = currentNode;
+
+            /**
+             * because we are adding to the first item ie the head
+             * the new node current next is null so we will point it to the current head
+             * so that the new node show that the next item after it is the current head
+             * and then we update the head to be the new node so that the new node is now
+             * the head of the linked list
+             */
+
+            newNode.next = head;
+            head = newNode;
         }
 
     }
 
     public void display() {
-        Node currentNode = firstNode;
-        while (currentNode != null) {
-            System.out.print(currentNode.data + " ");
-            currentNode = currentNode.next;
+
+        /**
+         * To display the linked list we first of all set the initial starting point i.e
+         * the head and then we keep moving to the next node untill we get to the last
+         * element which will be
+         * the tail of the linked list.
+         */
+
+        SingleNode current = head;
+
+        while (current != null) {
+            System.out.print(current.data.title());
+            if (current.next != null) {
+                System.out.print(" -> ");
+            } else {
+                System.out.print(" -> null");
+            }
+            current = current.next;
         }
+        System.out.println();
     }
 
-    
 }
