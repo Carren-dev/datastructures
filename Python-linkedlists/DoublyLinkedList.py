@@ -98,3 +98,60 @@ class DoublyLinkedList:        #Initialize a doubly linked list with head, tail 
             current.next.prev = current.prev
             self.size -= 1
             return deleted_data
+    def search(self, data):  # Search for a node with the specified data
+        current = self.head
+        while current:
+            if current.data == data:  # If the data is found, return True
+                return True
+            current = current.next
+        return False  # If the data is not found, return False
+    
+    def search_from_end(self, data):  # Search for a node with the specified data starting from the end
+        current = self.tail
+        while current:
+            if current.data == data:  # If the data is found, return True
+                return True
+            current = current.prev
+        return False  # If the data is not found, return False
+    
+    def reverse(self):  # Reverse the doubly linked list
+        if not self.head or not self.head.next:  # If the list is empty or has only one node, do nothing
+            return
+        current = self.head
+        self.head, self.tail = self.tail, self.head  # Swap head and tail
+
+        while current:  # Traverse the list and swap the next and prev pointers of each node
+            current.prev, current.next = current.next, current.prev
+            current = current.prev  # Move to the next node (which is now the previous node)
+    def display_forward(self):  # Display the list from head to tail
+        elements = []
+        current = self.head
+        while current:
+            elements.append(current.data)  # Append the data of each node to the elements list
+            current = current.next
+            return elements  # Return the list of elements
+    def display_backward(self):  # Display the list from tail to head  
+        elements = []
+        current = self.tail
+        while current:
+            elements.append(current.data)  # Append the data of each node to the elements list
+            current = current.prev
+        return elements  # Return the list of elements
+    
+    def get_size(self):  # Get the size of the list
+        return self.size  # Return the size of the list
+    def is_empty(self):  # Check if the list is empty
+        return self.size == 0  # Return True if the list is empty, otherwise False
+    def get_head(self):  # Get the head of the list
+        return self.head  # Return the head of the list
+    def get_tail(self):  # Get the tail of the list
+        return self.tail  # Return the tail of the list
+    def __str__(self):
+        return " <-> ".join(str(data) for data in self.display_forward())  # Return a string representation of the list 
+    def __len__(self):
+        return self.size  # Return the size of the list
+    def __iter__(self):  # Make the list iterable
+        current = self.head
+        while current:
+            yield current.data  # Yield the data of each node
+            current = current.next
